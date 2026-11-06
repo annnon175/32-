@@ -1,0 +1,240 @@
+{
+  "source": "uC/OS-III Cortex-M3 QEMU",
+  "sensor_source": "software AHT20 frames, not hardware",
+  "events": [
+    {
+      "ms": 0,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 0,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 1000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 1500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 1500,
+      "kind": "led",
+      "led": 2,
+      "on": false
+    },
+    {
+      "ms": 2000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 2000,
+      "kind": "uart",
+      "text": "hello uC/OS! 欢迎来到RTOS多任务环境！"
+    },
+    {
+      "ms": 2500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 3000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 3000,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 3500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 4000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 4000,
+      "kind": "uart",
+      "text": "hello uC/OS! 欢迎来到RTOS多任务环境！"
+    },
+    {
+      "ms": 4500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 4500,
+      "kind": "led",
+      "led": 2,
+      "on": false
+    },
+    {
+      "ms": 5000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 5500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 6000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 6000,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 6000,
+      "kind": "uart",
+      "text": "hello uC/OS! 欢迎来到RTOS多任务环境！"
+    },
+    {
+      "ms": 6500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 7000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 7500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 7500,
+      "kind": "led",
+      "led": 2,
+      "on": false
+    },
+    {
+      "ms": 8000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 8000,
+      "kind": "uart",
+      "text": "hello uC/OS! 欢迎来到RTOS多任务环境！"
+    },
+    {
+      "ms": 8500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 9000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 9000,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 9500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 10000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 10000,
+      "kind": "uart",
+      "text": "hello uC/OS! 欢迎来到RTOS多任务环境！"
+    },
+    {
+      "ms": 10500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 10500,
+      "kind": "led",
+      "led": 2,
+      "on": false
+    },
+    {
+      "ms": 11000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 11500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 12000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 12000,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 12000,
+      "kind": "uart",
+      "text": "hello uC/OS! 欢迎来到RTOS多任务环境！"
+    }
+  ]
+}

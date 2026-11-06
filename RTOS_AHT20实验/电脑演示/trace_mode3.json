@@ -1,0 +1,276 @@
+{
+  "source": "uC/OS-III Cortex-M3 QEMU",
+  "sensor_source": "software AHT20 frames, not hardware",
+  "events": [
+    {
+      "ms": 0,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 0,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 1000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 1500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 1500,
+      "kind": "led",
+      "led": 2,
+      "on": false
+    },
+    {
+      "ms": 2000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 2080,
+      "kind": "uart",
+      "text": "T=24.20 C, RH=48.80 %"
+    },
+    {
+      "ms": 2080,
+      "kind": "sensor",
+      "temperature": 24.2,
+      "humidity": 48.8
+    },
+    {
+      "ms": 2500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 3000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 3000,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 3500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 4000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 4080,
+      "kind": "uart",
+      "text": "T=24.40 C, RH=49.60 %"
+    },
+    {
+      "ms": 4080,
+      "kind": "sensor",
+      "temperature": 24.4,
+      "humidity": 49.6
+    },
+    {
+      "ms": 4500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 4500,
+      "kind": "led",
+      "led": 2,
+      "on": false
+    },
+    {
+      "ms": 5000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 5500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 6000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 6000,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 6080,
+      "kind": "uart",
+      "text": "T=24.60 C, RH=50.40 %"
+    },
+    {
+      "ms": 6080,
+      "kind": "sensor",
+      "temperature": 24.6,
+      "humidity": 50.4
+    },
+    {
+      "ms": 6500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 7000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 7500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 7500,
+      "kind": "led",
+      "led": 2,
+      "on": false
+    },
+    {
+      "ms": 8000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 8080,
+      "kind": "uart",
+      "text": "T=24.80 C, RH=51.20 %"
+    },
+    {
+      "ms": 8080,
+      "kind": "sensor",
+      "temperature": 24.8,
+      "humidity": 51.2
+    },
+    {
+      "ms": 8500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 9000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 9000,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 9500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 10000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 10080,
+      "kind": "uart",
+      "text": "T=25.00 C, RH=52.00 %"
+    },
+    {
+      "ms": 10080,
+      "kind": "sensor",
+      "temperature": 25.0,
+      "humidity": 52.0
+    },
+    {
+      "ms": 10500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 10500,
+      "kind": "led",
+      "led": 2,
+      "on": false
+    },
+    {
+      "ms": 11000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 11500,
+      "kind": "led",
+      "led": 1,
+      "on": false
+    },
+    {
+      "ms": 12000,
+      "kind": "led",
+      "led": 1,
+      "on": true
+    },
+    {
+      "ms": 12000,
+      "kind": "led",
+      "led": 2,
+      "on": true
+    },
+    {
+      "ms": 12080,
+      "kind": "uart",
+      "text": "T=25.20 C, RH=52.80 %"
+    },
+    {
+      "ms": 12080,
+      "kind": "sensor",
+      "temperature": 25.2,
+      "humidity": 52.8
+    }
+  ]
+}

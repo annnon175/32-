@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTOS多任务与AHT20 · 电脑演示</title>
+<style>
+:root{color-scheme:light;--ink:#223442;--muted:#637582;--line:#d7e1e7;--paper:#fff;--blue:#315e83;--green:#23836c;--orange:#b27324}
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:var(--ink);font:14px/1.65 "Microsoft YaHei","Segoe UI",sans-serif}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #87b6da;outline-offset:2px}.wrap{max-width:1180px;margin:auto;padding:26px 24px 32px}header{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}h1{font-size:27px;line-height:1.4;margin:0 0 5px;font-weight:700}h2{font-size:16px;margin:0}p{margin:0}.sub{color:var(--muted)}.tag{border:1px solid #bacbd6;border-radius:6px;padding:6px 11px;white-space:nowrap;font-size:12px;color:#4e687b}.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px}.controls{padding:16px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}.modes{display:flex;gap:7px;flex:1;flex-wrap:wrap}.mode{border:1px solid var(--line);background:#f7fafb;color:#526976;border-radius:6px;padding:8px 13px;white-space:nowrap}.mode.active{background:#e6eff5;color:#254f70;border-color:#82a6c0;font-weight:700}.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.action{border:1px solid #c7d5de;background:white;color:#385b73;border-radius:6px;padding:7px 13px;white-space:nowrap}.action.primary{background:var(--blue);color:white;border-color:var(--blue)}select{border:1px solid #c7d5de;background:white;color:#385b73;border-radius:6px;padding:7px 9px}.source{padding:12px 16px;margin:12px 0 16px;background:#fff9ed;border:1px solid #e7d9b6;border-radius:7px;color:#775d2b;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.source strong{font-size:13px}.source p{font-size:12px;line-height:1.65;margin-top:2px}.source .action{font-size:12px;padding:4px 10px;background:transparent;border-color:#d8c79e}.info{display:grid;grid-template-columns:1.05fr 1fr 1fr 1.35fr;gap:12px}.info-card{padding:13px 16px}.label{font-size:12px;color:var(--muted)}.value{font-family:Consolas,monospace;font-size:24px;line-height:1.6;color:#244a64}.value small{font-family:"Microsoft YaHei",sans-serif;font-size:12px;color:var(--muted);margin-left:4px}.status-text{font-size:13px;color:#43677d;line-height:1.6;padding-top:5px}.leds{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;margin:12px 0}.led-card{padding:16px 18px;display:flex;gap:15px;align-items:center;min-height:115px}.bulb{width:44px;height:44px;flex-shrink:0;border:3px solid #bac9ce;border-radius:50%;background:#e0e6e8;box-shadow:inset 0 2px 4px #0001;transition:background .1s}.bulb.on{background:#50c39a;border-color:#21816a;box-shadow:0 0 0 7px #e2f4ed,inset 0 2px 4px #fff7}.led-title{font-size:15px;font-weight:700}.led-state{font-size:12px;color:var(--green);margin-left:8px}.led-detail{font-size:12px;color:var(--muted);margin-top:2px}.counter{font-size:12px;color:#3d6077;margin-top:5px}.task3{display:block}.task3 .task-head{display:flex;justify-content:space-between;gap:10px}.task3 .badge{color:var(--blue);font-size:12px;font-weight:400}.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}.visuals{display:grid;gap:12px}.chart-panel{padding:15px 16px 10px;min-width:0}.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.legend{font-size:11px;color:var(--muted)}.legend span{display:inline-block;margin-left:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;background:var(--green)}.dot.blue{background:var(--blue)}canvas{width:100%;height:135px;display:block;margin-top:8px}.chart-note{font-size:11px;color:var(--muted)}.serial{padding:15px 16px;display:flex;flex-direction:column;min-width:0}.serial .serial-sub{font-size:11px;color:var(--muted);margin:5px 0 12px}.serial-log{flex:1;min-height:265px;max-height:345px;overflow:auto;background:#f6f9fb;border:1px solid #dde6ec;border-radius:6px;padding:12px;color:#244052;font:12px/1.85 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}.serial-log .time{color:#8295a2}.serial-log .empty{color:#8497a1}.serial-bottom{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);margin-top:10px}.key{border:1px solid #d4dfe5;background:#f5f8fa;border-radius:3px;padding:0 4px;font:11px Consolas,monospace}footer{display:flex;justify-content:space-between;gap:15px;margin-top:15px;color:var(--muted);font-size:11px}.inactive{opacity:.6}.trace-end{color:var(--orange)}
+@media(max-width:950px){.controls{align-items:flex-start}.modes{flex-basis:100%}.info{grid-template-columns:repeat(2,1fr)}.leds{grid-template-columns:1fr 1fr}.leds .task3{grid-column:1/-1}.lower{grid-template-columns:1fr}.serial-log{min-height:180px;max-height:230px}}@media(max-width:560px){.wrap{padding:18px 12px}header{display:block}h1{font-size:22px}.tag{display:inline-block;margin-top:9px}.controls{padding:12px}.modes{display:grid;grid-template-columns:1fr}.mode{text-align:left}.source{display:block}.source .action{margin-top:7px}.info{gap:8px}.info-card{padding:11px}.value{font-size:20px}.leds{grid-template-columns:1fr}.leds .task3{grid-column:auto}.panel-head{display:block}.legend{margin-top:4px}footer{display:block}.chart-panel{padding:12px}.serial{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1>RTOS多任务与温湿度采集</h1><p class="sub">STM32F103C8T6 · uC/OS-III · AHT20</p></div><div class="tag">电脑演示 / 接板前预演</div></header>
+  <section class="panel controls" aria-label="演示控制">
+    <div class="modes" role="group" aria-label="实验模式"><button class="mode active" data-mode="1" aria-pressed="true">① RTOS三任务</button><button class="mode" data-mode="2" aria-pressed="false">② AHT20轮询</button><button class="mode" data-mode="3" aria-pressed="false">③ RTOS + AHT20</button></div>
+    <div class="actions"><button id="play" class="action primary">暂停</button><button id="reset" class="action">重新开始</button><label for="speed" class="label">速度</label><select id="speed"><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select></div>
+  </section>
+  <aside class="source"><div><strong id="sourceName">电脑逻辑预演</strong><p id="sourceDetail">LED与串口按任务周期预演，传感器使用软件样例；接板后验证真实I²C与串口。</p></div><button id="reload" class="action">重新读取运行记录</button></aside>
+  <section class="info" aria-label="运行概况">
+    <div class="panel info-card"><div class="label">演示时间</div><div class="value"><span id="clock">0.000</span><small>s</small></div></div>
+    <div class="panel info-card"><div class="label">温度</div><div class="value"><span id="temperature">—</span><small>℃</small></div></div>
+    <div class="panel info-card"><div class="label">相对湿度</div><div class="value"><span id="humidity">—</span><small>%RH</small></div></div>
+    <div class="panel info-card"><div class="label">当前状态</div><div id="runStatus" class="status-text">运行中 · 第三个任务每2秒唤醒</div></div>
+  </section>
+  <section class="leds" aria-label="任务状态">
+    <div class="panel led-card" id="ledCard1"><div class="bulb" id="bulb1"></div><div><div class="led-title">LED1 <span id="ledState1" class="led-state">灭</span></div><div class="led-detail">PC13 · 低电平亮 · 完整周期1秒</div><div id="ledCount1" class="counter">500 ms翻转一次 / 唤醒0次</div></div></div>
+    <div class="panel led-card" id="ledCard2"><div class="bulb" id="bulb2"></div><div><div class="led-title">LED2 <span id="ledState2" class="led-state">灭</span></div><div class="led-detail">PA0 · 高电平亮 · 完整周期3秒</div><div id="ledCount2" class="counter">1500 ms翻转一次 / 唤醒0次</div></div></div>
+    <div class="panel led-card task3"><div class="task-head"><span class="led-title" id="thirdTitle">任务3：串口输出</span><span class="badge" id="thirdBadge">每2000 ms</span></div><div id="thirdDetail" class="led-detail">发送欢迎语，等待时让出CPU。</div><div id="thirdCount" class="counter">唤醒0次 · UART 115200 / 8N1 / GBK</div></div>
+  </section>
+  <section class="lower">
+    <div class="visuals">
+      <div class="panel chart-panel"><div class="panel-head"><h2>任务活动时间轴</h2><div class="legend">LED翻转 · 串口输出 / 采样完成</div></div><canvas id="timeline" role="img" aria-label="任务活动时间轴"></canvas><div class="chart-note" id="timelineNote">两个LED任务独立执行；等待用系统延时，不占着CPU空转。</div></div>
+      <div class="panel chart-panel"><div class="panel-head"><h2>温湿度变化</h2><div class="legend"><span><i class="dot"></i>温度</span><span><i class="dot blue"></i>湿度</span></div></div><canvas id="chart" role="img" aria-label="软件样例温湿度曲线"></canvas><div class="chart-note" id="chartNote">模式②、③每2秒产生一组软件样例，数值不是实际传感器测量。</div></div>
+    </div>
+    <div class="panel serial"><div class="panel-head"><h2>串口输出预览</h2><span class="legend" id="serialLabel">逻辑生成</span></div><p class="serial-sub">固件欢迎语采用GBK；页面按文字重放；下方日志不会打开或占用电脑COM口。</p><div id="serialLog" class="serial-log" role="log" aria-live="off"><span class="empty">等待第三个任务到达2秒…</span></div><div class="serial-bottom"><span id="lineCount">0条输出</span><span><span class="key">空格</span> 暂停 / 继续</span></div></div>
+  </section>
+  <footer><span>周期说明：LED1亮500 ms、灭500 ms；LED2亮1500 ms、灭1500 ms。</span><span>PC13低有效与PA0高有效已在演示中区分。</span></footer>
+</div>
+<script>
+'use strict';
+/* MODEL BEGIN — 可独立检查的时间与数据规则。 */
+function sampleAt(ms) {
+  const n = ms / 2000;
+  return {temperature: +(25.5 + 1.7 * Math.sin(n * .31) + .3 * Math.sin(n * .87)).toFixed(2),
+          humidity: +(52.5 + 9 * Math.cos(n * .22) + 2 * Math.sin(n * .61)).toFixed(2)};
+}
+function eventsBetween(mode, from, to) {
+  const events = [];
+  if (mode !== 2) {
+    for (const [led, interval] of [[1, 500], [2, 1500]]) {
+      for (let t = Math.max(0, (Math.floor(from / interval) + 1) * interval); t <= to; t += interval)
+        events.push({ms:t, kind:'led', led, on:(t / interval) % 2 === 0});
+    }
+  }
+  for (let t = Math.max(2000, (Math.floor(from / 2000) + 1) * 2000); t <= to; t += 2000) {
+    if (mode === 1) events.push({ms:t, kind:'uart', text:'hello uC/OS! 欢迎来到RTOS多任务环境！'});
+    else {
+      const sample = sampleAt(t);
+      events.push({ms:t, kind:'sensor', ...sample});
+      events.push({ms:t, kind:'uart', text:`AHT20  T=${sample.temperature.toFixed(2)} C  RH=${sample.humidity.toFixed(2)} %`});
+    }
+  }
+  const order = {led:0, sensor:1, uart:2};
+  return events.sort((a,b) => a.ms - b.ms || order[a.kind] - order[b.kind] || (a.led||0) - (b.led||0));
+}
+function validateTrace(data) {
+  if (!data || !Array.isArray(data.events) || typeof data.source !== 'string' || !data.events.length) return null;
+  const events = data.events.filter(e => e && Number.isFinite(e.ms) && e.ms >= 0 &&
+    ((e.kind === 'led' && [1,2].includes(e.led) && typeof e.on === 'boolean') ||
+     (e.kind === 'uart' && typeof e.text === 'string') ||
+     (e.kind === 'sensor' && Number.isFinite(e.temperature) && Number.isFinite(e.humidity))));
+  if (!events.length) return null;
+  return {source:data.source, events:events.sort((a,b) => a.ms-b.ms)};
+}
+/* MODEL END */
+const $ = id => document.getElementById(id);
+let mode = 1, running = true, speed = 1, elapsed = 0, previous = performance.now();
+let trace = null, cursor = 0, requestNumber = 0, history = [], sensors = [], lines = [], wake = [0,0,0];
+let lastRendered = -1;
+
+function applyEvent(event) {
+  history.push(event);
+  if (event.kind === 'led') {
+    const led = event.led;
+    $('bulb'+led).classList.toggle('on', event.on);
+    $('ledState'+led).textContent = event.on ? '亮' : '灭';
+    wake[led-1]++;
+  } else if (event.kind === 'sensor') {
+    sensors.push(event);
+    $('temperature').textContent = event.temperature.toFixed(2);
+    $('humidity').textContent = event.humidity.toFixed(2);
+    wake[2]++;
+  } else if (event.kind === 'uart') {
+    lines.push(event);
+    if (mode === 1) wake[2]++;
+  }
+}
+function renderLog() {
+  const log = $('serialLog');
+  log.replaceChildren();
+  if (!lines.length) {
+    const span = document.createElement('span'); span.className = 'empty';
+    span.textContent = trace ? '等待运行记录中的串口事件…' : '等待第三个任务到达2秒…';
+    log.append(span);
+  }
+  for (const event of lines.slice(-45)) {
+    const row = document.createElement('div');
+    const time = document.createElement('span'); time.className = 'time';
+    time.textContent = `[${(event.ms/1000).toFixed(3)}s] `;
+    row.append(time, document.createTextNode(event.text)); log.append(row);
+  }
+  log.scrollTop = log.scrollHeight;
+  $('lineCount').textContent = lines.length + '条输出';
+}
+function resetState() {
+  elapsed = 0; cursor = 0; history = []; sensors = []; lines = []; wake = [0,0,0];
+  previous = performance.now(); lastRendered = -1;
+  $('temperature').textContent = '—'; $('humidity').textContent = '—';
+  for (const led of [1,2]) { $('bulb'+led).classList.remove('on'); $('ledState'+led).textContent = mode === 2 ? '不控制' : '灭'; }
+  if (trace) {
+    while (cursor < trace.events.length && trace.events[cursor].ms === 0) applyEvent(trace.events[cursor++]);
+  } else eventsBetween(mode,-1,0).forEach(applyEvent);
+  renderLog(); render();
+}
+function updateLabels() {
+  document.querySelectorAll('[data-mode]').forEach(button => {
+    const active = Number(button.dataset.mode) === mode;
+    button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
+  });
+  for (const id of ['ledCard1','ledCard2']) $(id).classList.toggle('inactive',mode===2);
+  $('thirdTitle').textContent = mode === 1 ? '任务3：串口输出' : mode === 2 ? '轮询：AHT20采集' : '任务3：AHT20采集';
+  $('thirdDetail').textContent = mode === 1 ? '发送欢迎语，等待时让出CPU。' : mode === 2 ? '独立采集程序，每2秒触发一次测量。' : '采集后串口输出，LED任务继续运行。';
+  $('timelineNote').textContent = mode === 2 ? '本模式为独立轮询，不创建RTOS任务；仅显示采样时刻。' : '两个LED任务独立执行；等待用系统延时，不占着CPU空转。';
+  $('sourceName').textContent = trace ? '运行记录回放 · ' + trace.source : '电脑逻辑预演';
+  $('sourceDetail').textContent = trace ? '回放Cortex-M3软件执行记录。模式①、③运行真实uC/OS-III内核；模式②为独立轮询。温湿度来自软件构造的AHT20数据帧。' : 'LED与串口按任务周期预演，传感器使用软件样例；接板后验证真实I²C与串口。';
+  $('serialLabel').textContent = trace ? '记录中的UART事件' : '逻辑生成';
+  $('chartNote').textContent = trace ? '曲线来自软件AHT20数据帧的解码结果，用于演示采样流程。' : '模式②、③每2秒产生一组软件样例，数值不是实际传感器测量。';
+}
+async function chooseMode(nextMode) {
+  mode = nextMode; trace = null;
+  const request = ++requestNumber;
+  updateLabels(); resetState();
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  if (![1,2,3].includes(nextMode)) return;
+  try {
+    const response = await fetch(`trace_mode${nextMode}.json`, {cache:'no-store'});
+    if (!response.ok) return;
+    const data = validateTrace(await response.json());
+    if (request !== requestNumber || !data) return;
+    trace = data; updateLabels(); resetState();
+  } catch (_) { /* 没有运行记录时仍可进行明确标注的逻辑预演。 */ }
+}
+function setRunning(value) { running=value; previous=performance.now(); $('play').textContent=running?'暂停':'继续'; render(); }
+function prepareCanvas(canvas) {
+  const ratio=window.devicePixelRatio||1, width=canvas.clientWidth, height=canvas.clientHeight;
+  if (canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)) {
+    canvas.width=Math.round(width*ratio); canvas.height=Math.round(height*ratio);
+  }
+  const ctx=canvas.getContext('2d'); ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
+  ctx.font='11px "Microsoft YaHei", sans-serif';return {ctx,width,height};
+}
+function drawTimeline() {
+  const {ctx,width,height}=prepareCanvas($('timeline'));
+  const left=66,right=width-12,top=22,bottom=height-24,start=Math.max(0,elapsed-12000),end=Math.max(12000,elapsed);
+  const map=t=>left+(t-start)/(end-start)*(right-left);
+  const labels=mode===2?['—','—','采样']:['LED1','LED2',mode===1?'串口':'采样'];
+  const colors=['#23836c','#315e83','#b27324'];
+  for(let i=0;i<3;i++){
+    const y=top+i*(bottom-top)/2;ctx.fillStyle='#637582';ctx.fillText(labels[i],4,y+4);
+    ctx.strokeStyle='#e2e9ee';ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+    for(const e of history){
+      if(e.ms<start||e.ms>end)continue;
+      const row=e.kind==='led'?e.led-1:e.kind==='sensor'||(mode===1&&e.kind==='uart')?2:-1;
+      if(row===i){ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(map(e.ms),y,3.4,0,Math.PI*2);ctx.fill();}
+    }
+  }
+  ctx.fillStyle='#7b8e9c';for(let i=0;i<=4;i++){const t=start+i*(end-start)/4;ctx.fillText((t/1000).toFixed(1)+'s',map(t)-10,height-4);}
+}
+function drawChart() {
+  const {ctx,width,height}=prepareCanvas($('chart'));
+  const left=29,right=width-29,top=13,bottom=height-20;
+  ctx.strokeStyle='#e2e9ee';ctx.fillStyle='#8293a0';
+  for(let i=0;i<=2;i++){const y=top+i*(bottom-top)/2;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText(String(30-i*5),0,y+4);ctx.fillText(String(70-i*20),right+6,y+4);}
+  if(!sensors.length){ctx.fillStyle='#8293a0';ctx.textAlign='center';ctx.fillText(mode===1?'此模式不采集温湿度':'等待第一组样例…',width/2,height/2);ctx.textAlign='left';return;}
+  const samples=sensors.slice(-30),end=Math.max(12000,elapsed),start=Math.max(0,end-60000);
+  const map=t=>left+(t-start)/(end-start)*(right-left);
+  for(const [key,min,max,color] of [['temperature',20,30,'#23836c'],['humidity',30,70,'#315e83']]){
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.8;ctx.beginPath();let first=true;
+    for(const e of samples){if(e.ms<start)continue;const x=map(e.ms),y=bottom-(e[key]-min)/(max-min)*(bottom-top);if(first){ctx.moveTo(x,y);first=false;}else ctx.lineTo(x,y);}ctx.stroke();
+    for(const e of samples){if(e.ms<start)continue;const x=map(e.ms),y=bottom-(e[key]-min)/(max-min)*(bottom-top);ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();}
+  }
+  ctx.fillStyle='#8293a0';ctx.fillText((start/1000).toFixed(0)+'s',left,height-3);ctx.fillText((end/1000).toFixed(0)+'s',right-20,height-3);
+}
+function render() {
+  $('clock').textContent=(elapsed/1000).toFixed(3);
+  for(const led of [1,2])$('ledCount'+led).textContent=mode===2?'本模式不控制LED':`${led===1?500:1500} ms翻转一次 / 唤醒${wake[led-1]}次`;
+  $('thirdCount').textContent=`${mode===2?'采集':'唤醒'}${wake[2]}次 · UART 115200 / 8N1 / GBK`;
+  const ended=trace&&cursor===trace.events.length&&elapsed>=trace.events[trace.events.length-1].ms;
+  $('runStatus').textContent=ended?'记录已播放完 · 可重新开始':(running?'运行中':'已暂停')+' · '+(mode===2?'每2秒采集':mode===1?'第三个任务每2秒唤醒':'三个任务独立运行');
+  $('runStatus').classList.toggle('trace-end',Boolean(ended));drawTimeline();drawChart();
+}
+function frame(now) {
+  const dt=Math.min(250,now-previous);previous=now;
+  if(running){
+    const target=elapsed+dt*speed;
+    if(trace){const end=trace.events[trace.events.length-1].ms;elapsed=Math.min(target,end);while(cursor<trace.events.length&&trace.events[cursor].ms<=elapsed)applyEvent(trace.events[cursor++]);if(elapsed>=end)setRunning(false);}
+    else{eventsBetween(mode,elapsed,target).forEach(applyEvent);elapsed=target;}
+    if(lines.length!==lastRendered){renderLog();lastRendered=lines.length;}render();
+  }
+  requestAnimationFrame(frame);
+}
+document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{setRunning(true);chooseMode(Number(button.dataset.mode));}));
+$('play').addEventListener('click',()=>setRunning(!running));
+$('reset').addEventListener('click',()=>{resetState();setRunning(true);});
+$('speed').addEventListener('change',()=>{speed=Number($('speed').value);previous=performance.now();});
+$('reload').addEventListener('click',()=>chooseMode(mode));
+window.addEventListener('resize',render);
+document.addEventListener('keydown',event=>{if(event.code==='Space'&&!['INPUT','SELECT','BUTTON'].includes(document.activeElement.tagName)){event.preventDefault();setRunning(!running);}});
+window.__labDemo={sampleAt,eventsBetween,validateTrace,getState:()=>({mode,running,elapsed,source:trace?trace.source:'logic',wake:[...wake],sensorCount:sensors.length,uartCount:lines.length})};
+chooseMode(1);requestAnimationFrame(frame);
+</script>
+</body>
+</html>

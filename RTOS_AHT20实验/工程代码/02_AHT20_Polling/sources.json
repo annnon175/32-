@@ -1,0 +1,31 @@
+{
+  "mode": 2,
+  "sources": [
+    "工程代码/02_AHT20_Polling/main.c",
+    "Common/Src/app_tasks.c",
+    "Common/Src/aht20.c",
+    "Common/Src/board_stm32.c",
+    "Common/Src/system_stm32f1xx.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_i2c.c"
+  ],
+  "includes": [
+    "Common/Inc",
+    "Common/Config",
+    "Common/Drivers/CMSIS/Core/Include",
+    "Common/Drivers/CMSIS/Device/ST/STM32F1xx/Include",
+    "Common/Drivers/STM32F1xx_HAL_Driver/Inc"
+  ],
+  "assembly": [
+    "Common/Startup/startup_stm32f103xb.s"
+  ]
+}

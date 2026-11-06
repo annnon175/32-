@@ -1,0 +1,72 @@
+{
+  "source": "Cortex-M3 QEMU polling, software sensor",
+  "sensor_source": "software AHT20 frames, not hardware",
+  "events": [
+    {
+      "ms": 2180,
+      "kind": "uart",
+      "text": "T=24.20 C, RH=48.80 %"
+    },
+    {
+      "ms": 2180,
+      "kind": "sensor",
+      "temperature": 24.2,
+      "humidity": 48.8
+    },
+    {
+      "ms": 4180,
+      "kind": "uart",
+      "text": "T=24.40 C, RH=49.60 %"
+    },
+    {
+      "ms": 4180,
+      "kind": "sensor",
+      "temperature": 24.4,
+      "humidity": 49.6
+    },
+    {
+      "ms": 6180,
+      "kind": "uart",
+      "text": "T=24.60 C, RH=50.40 %"
+    },
+    {
+      "ms": 6180,
+      "kind": "sensor",
+      "temperature": 24.6,
+      "humidity": 50.4
+    },
+    {
+      "ms": 8180,
+      "kind": "uart",
+      "text": "T=24.80 C, RH=51.20 %"
+    },
+    {
+      "ms": 8180,
+      "kind": "sensor",
+      "temperature": 24.8,
+      "humidity": 51.2
+    },
+    {
+      "ms": 10180,
+      "kind": "uart",
+      "text": "T=25.00 C, RH=52.00 %"
+    },
+    {
+      "ms": 10180,
+      "kind": "sensor",
+      "temperature": 25.0,
+      "humidity": 52.0
+    },
+    {
+      "ms": 12180,
+      "kind": "uart",
+      "text": "T=25.20 C, RH=52.80 %"
+    },
+    {
+      "ms": 12180,
+      "kind": "sensor",
+      "temperature": 25.2,
+      "humidity": 52.8
+    }
+  ]
+}

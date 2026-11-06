@@ -26,3 +26,6 @@ scripts/build_report.py
 
 # OLED实验保留下载及Simulator选项
 !OLED_I2C实验/**/*.uvoptx
+
+# 保留RTOS实验的下载和Simulator设置
+!RTOS_AHT20实验/**/*.uvoptx
